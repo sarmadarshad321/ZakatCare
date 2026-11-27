@@ -642,13 +642,14 @@ export const loginUser = async (req, res) => {
     const user = await User.findOne({ email: emailKey });
     if (user && (await user.comparePassword(password))) {
       res.json({
-        success: true,
-        id: user._id,
-        name: user.name,
-        email: user.email,
-        phone: user.phone,
-        role: user.role,
-        token: generateToken(user._id)
+        token: generateToken(user._id),
+        user: {
+          id: user._id,
+          name: user.name,
+          email: user.email,
+          phone: user.phone,
+          role: user.role
+        }
       });
     } else {
       res.status(401).json({ message: 'Invalid email or password' });
